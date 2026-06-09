@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hong Kong Senior Transport Fare Calculator - $2 Scheme</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-standard">
+    <header>
+        <div class="container">
+            <h1>Senior Transport Fare Assistant</h1>
+            <div class="header-actions">
+                <button id="fontSizeToggle" class="btn-toggle" aria-label="Toggle Font Size">
+                    [ AAA ]
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Warning Box for Ineligible Routes -->
+        <div id="warningBox" class="warning-box hidden">
+            ⚠️ Note: This route is not applicable to the $2 concession scheme. Full adult fare applies.
+        </div>
+
+        <section class="card">
+            <div class="input-group search-container">
+                <label for="fromSearch">From (Building, Estate, or Location):</label>
+                <input type="text" id="fromSearch" class="large-input" placeholder="Enter origin (e.g. Tin Shui Wai)" autocomplete="off">
+                <div id="fromSuggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <div class="input-group search-container">
+                <label for="toSearch">To (Destination):</label>
+                <input type="text" id="toSearch" class="large-input" placeholder="Enter destination (e.g. Central)" autocomplete="off">
+                <div id="toSuggestions" class="suggestions-box hidden"></div>
+            </div>
+
+            <div class="toggle-row">
+                <label class="switch">
+                    <input type="checkbox" id="concessionToggle" checked>
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label">Senior / JoyYou Card Concession ($2 Scheme)</span>
+            </div>
+
+            <div class="button-row">
+                <button id="calculateBtn" class="btn-primary" onclick="console.log('HTML onclick fired!')">Search Cheapest Route</button>
+                <button id="takeMeHomeBtn" class="btn-secondary">Take Me Home (🏠)</button>
+            </div>
+        </section>
+
+        <section id="resultSection" class="card result-card hidden">
+            <h2>🏆 Recommended Routes Comparison</h2>
+            <div id="comparisonList" class="comparison-list">
+                <!-- Comparison cards will be injected here -->
+            </div>
+            
+            <div class="action-buttons">
+                <button id="speakBtn" class="btn-icon" aria-label="Read out the cheapest option">
+                    🔊 Read Cheapest Option
+                </button>
+            </div>
+        </section>
+
+        <!-- Map Container removed -->
+
+        <section class="card home-setting">
+            <label for="homeSearch">Set My Home (Default Location):</label>
+            <input type="text" id="homeSearch" class="large-input" placeholder="Enter your home address">
+            <button id="saveHomeBtn" class="btn-small">Save as Home</button>
+        </section>
+    </main>
+
+  <footer class="container">
+        <p>Data Source: MTR Open Data (DATA.GOV.HK)</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+    <!-- CSV Data injected as JS variables for file:// compatibility -->
+    <script src="mtr_lines_and_stations.js"></script>
+    <script src="mtr_exits.js"></script>
+    <script src="mtr_lines_fares.js"></script>
+    <script src="mtr_bus_routes.js"></script>
+    <script src="mtr_bus_fares.js"></script>
+    <script src="mtr_bus_stops.js"></script>
+    <script src="app.js?v=20260605-fixed-zero-coordinates"></script>
+</body>
+</html>
